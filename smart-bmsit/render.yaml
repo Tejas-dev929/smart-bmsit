@@ -1,0 +1,15 @@
+# FREE version (default): sleeps after 15 minutes idle; data (accounts, issues, extra parking slots) is erased on restart.
+# For permanent storage use render.paid.yaml instead (rename it to render.yaml).
+services:
+  - type: web
+    name: smart-bmsit
+    runtime: node
+    plan: free
+    buildCommand: echo "no build step - zero dependencies"
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_PASSWORD
+        sync: false

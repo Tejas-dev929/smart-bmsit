@@ -1,0 +1,15 @@
+{
+  "name": "smart-bmsit",
+  "version": "1.0.0",
+  "description": "SMART BMSIT - Campus Issue Reporting, Parking and Lost & Found (installable Android app + Node.js backend)",
+  "main": "server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning test/flow.test.js"
+  },
+  "license": "MIT"
+}

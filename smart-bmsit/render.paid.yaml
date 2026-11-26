@@ -1,0 +1,21 @@
+# Permanent version: always on, and data (accounts, issues, photos) is kept on a disk.
+# Needs a paid Render plan. Rename this file to render.yaml to use it (the free version is the default render.yaml).
+services:
+  - type: web
+    name: smart-bmsit
+    runtime: node
+    plan: starter
+    buildCommand: echo "no build step - zero dependencies"
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: smart-bmsit-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_PASSWORD
+        sync: false
